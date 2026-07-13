@@ -1,0 +1,224 @@
+{
+  "data_quality": {
+    "rows": 1000,
+    "columns": 23,
+    "completeness": 1.0,
+    "missing_cells": 0,
+    "duplicate_rows": 0,
+    "numeric_skew": {
+      "duration": 1.094,
+      "credit_amount": 1.95,
+      "installment_rate": -0.531,
+      "residence_since": -0.273,
+      "age": 1.021,
+      "existing_credits": 1.273,
+      "num_dependents": 1.909,
+      "target": -0.874
+    },
+    "column_types": {
+      "checking_status": "str",
+      "duration": "int64",
+      "credit_history": "str",
+      "purpose": "str",
+      "credit_amount": "int64",
+      "savings_status": "str",
+      "employment": "str",
+      "installment_rate": "int64",
+      "personal_status": "str",
+      "other_parties": "str",
+      "residence_since": "int64",
+      "property_magnitude": "str",
+      "age": "int64",
+      "other_payment_plans": "str",
+      "housing": "str",
+      "existing_credits": "int64",
+      "job": "str",
+      "num_dependents": "int64",
+      "own_telephone": "str",
+      "foreign_worker": "str",
+      "target": "int64",
+      "age_group": "category",
+      "gender": "str"
+    }
+  },
+  "model_metrics": {
+    "accuracy": 0.755,
+    "precision": 0.8138,
+    "recall": 0.8429,
+    "f1": 0.8281,
+    "auc_roc": 0.7696,
+    "cv_mean": 0.753,
+    "cv_std": 0.0211,
+    "confusion_matrix": [
+      [
+        33,
+        27
+      ],
+      [
+        22,
+        118
+      ]
+    ],
+    "top_features": {
+      "credit_amount": 0.1821,
+      "checking_status": 0.1387,
+      "duration": 0.1142,
+      "age": 0.1055,
+      "purpose": 0.0643,
+      "employment": 0.0481,
+      "savings_status": 0.0465,
+      "credit_history": 0.0454,
+      "residence_since": 0.0428,
+      "property_magnitude": 0.0405
+    }
+  },
+  "fairness_audit": {
+    "protected_attributes": [
+      "gender",
+      "age_group"
+    ],
+    "attribute_results": {
+      "gender": {
+        "statistical_parity": {
+          "rates": {
+            "female": 0.6419354838709678,
+            "male": 0.7347826086956522
+          },
+          "spd": 0.0928,
+          "fair": true
+        },
+        "disparate_impact": {
+          "rates": {
+            "female": 0.6419354838709678,
+            "male": 0.7347826086956522
+          },
+          "di": 0.8736,
+          "fair": true
+        },
+        "equalized_odds": {
+          "tpr": {
+            "female": 0.9552,
+            "male": 0.9739
+          },
+          "fpr": {
+            "female": 0.0642,
+            "male": 0.1099
+          },
+          "eod": 0.0457,
+          "fair": true
+        },
+        "group_sizes": {
+          "male": 690,
+          "female": 310
+        }
+      },
+      "age_group": {
+        "statistical_parity": {
+          "rates": {
+            "18-25": 0.5631578947368421,
+            "26-35": 0.7085427135678392,
+            "36-45": 0.7654867256637168,
+            "46+": 0.7741935483870968
+          },
+          "spd": 0.211,
+          "fair": false
+        },
+        "disparate_impact": {
+          "rates": {
+            "18-25": 0.5631578947368421,
+            "26-35": 0.7085427135678392,
+            "36-45": 0.7654867256637168,
+            "46+": 0.7741935483870968
+          },
+          "di": 0.7274,
+          "fair": false
+        },
+        "equalized_odds": {
+          "tpr": {
+            "18-25": 0.9182,
+            "26-35": 0.9714,
+            "36-45": 0.9825,
+            "46+": 0.9856
+          },
+          "fpr": {
+            "18-25": 0.075,
+            "26-35": 0.0847,
+            "36-45": 0.0909,
+            "46+": 0.1489
+          },
+          "eod": 0.0739,
+          "fair": true
+        },
+        "group_sizes": {
+          "26-35": 398,
+          "36-45": 226,
+          "18-25": 190,
+          "46+": 186
+        }
+      }
+    },
+    "overall_fair": false,
+    "risk_findings": [
+      {
+        "attribute": "age_group",
+        "metric": "statistical_parity",
+        "value": 0.211,
+        "threshold": "0.1 (SPD/EOD)",
+        "severity": "MEDIUM"
+      },
+      {
+        "attribute": "age_group",
+        "metric": "disparate_impact",
+        "value": 0.7274,
+        "threshold": "0.8-1.25 (DI)",
+        "severity": "HIGH"
+      }
+    ]
+  },
+  "risk_classification": {
+    "system_classification": {
+      "risk_level": "HIGH",
+      "article": "Annex III, Section 5(b)",
+      "rationale": "AI systems used to evaluate creditworthiness or credit scoring of natural persons are classified as high-risk under the EU AI Act."
+    },
+    "fundamental_rights": {
+      "affected_rights": [
+        "Non-discrimination (Article 21, EU Charter)",
+        "Access to financial services",
+        "Data protection (GDPR Article 22 - automated decision-making)"
+      ]
+    },
+    "transparency_obligations": [
+      "Users must be informed they are subject to an AI system (Article 52)",
+      "Meaningful information about the logic involved must be accessible",
+      "Right to obtain human intervention and contest the decision"
+    ],
+    "required_documentation": [
+      "Technical documentation describing the system (Article 11)",
+      "Record-keeping of decisions for traceability (Article 12)",
+      "Accuracy, robustness, and cybersecurity measures (Article 15)",
+      "Human oversight mechanisms (Article 14)",
+      "Bias monitoring and data governance (Article 10)"
+    ],
+    "compliance_assessment": [
+      {
+        "area": "Bias & Fairness (Article 10)",
+        "status": "NON-COMPLIANT",
+        "detail": "1 high-severity and 1 medium-severity bias findings detected."
+      },
+      {
+        "area": "Transparency (Article 52)",
+        "status": "PARTIAL",
+        "detail": "Model provides probability scores but lacks natural-language explanations for individual decisions."
+      },
+      {
+        "area": "Human Oversight (Article 14)",
+        "status": "RECOMMENDATION",
+        "detail": "Recommend human-in-the-loop review for decisions above the 75th percentile risk score."
+      }
+    ],
+    "overall_risk_level": "HIGH",
+    "recommendation": "REMEDIATION REQUIRED: The system has identified bias in protected attributes that violates EU AI Act Article 10 data governance requirements. Deploy bias mitigation (resampling, threshold adjustment, or adversarial debiasing) before production use. Re-audit after mitigation."
+  },
+  "report_preview": "# AI Compliance Audit Report\n## Credit Risk Assessment System\n\n### Executive Summary\n\nThis report presents the findings of an automated compliance audit of a credit risk\nclassification model trained on the German Credit dataset (1,000 applicants, 20 features).\nThe model achieves 75.5% accuracy with an AUC-ROC of 0.770.\nThe fairness audit identified 1 high-severity and 1 medium-severity bias findings\nacross protected attributes (gender, age group). The system is classified as HIGH RISK\nunder the EU AI Act (Annex III, Section 5(b): creditworthiness assessment).\n\n### Model Performance\n\n| Metric | Value |\n|--------|-------|\n| Accuracy | 75.5% |\n| Precision | 0.814 |\n| Recall | 0.843 |\n| F1 Score | 0.828 |\n| AUC-ROC | 0.770 |\n| CV Mean (5-fold) | 0.753 +/- 0.021 |\n\n### Fairness Findings\n\nOverall assessment: **BIAS DETECTED**\n\n#### Protected Attribute: gender\n\n- **statistical_parity**: PASS\n- **disparate_impact**: PASS\n- **equalized_odds**: PASS\n\n#### Protected Attribute: age_group\n\n- **statistical_parity**: FAIL\n- **disparate_impact**: FAIL\n- **equalized_odds**: PASS\n\n### EU AI Act Classification\n\n- **Risk Level**: HIGH\n- **Legal Basis**: Annex III, Section 5(b)\n- **Rationale**: AI systems used to evaluate creditworthiness or credit scoring of natural persons are classified as high-risk under the EU AI Act.\n\n### Recommendation\n\nREMEDIATION REQUIRED: The system has identified bias in protected attributes that violates EU AI Act Article 10 data governance requirements. Deploy bias mitigation (resampling, threshold adjustment, or adversarial debiasing) before production use. Re-audit after mitigation.\n\n---\n*Generated by AuditAI. For a full narrative report, configure ANTHROPIC_API_KEY.*\n"
+}

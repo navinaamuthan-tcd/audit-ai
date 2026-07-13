@@ -1,0 +1,42 @@
+{
+  "rows": 1000,
+  "columns": 23,
+  "completeness": 1.0,
+  "missing_cells": 0,
+  "duplicate_rows": 0,
+  "numeric_skew": {
+    "duration": 1.094,
+    "credit_amount": 1.95,
+    "installment_rate": -0.531,
+    "residence_since": -0.273,
+    "age": 1.021,
+    "existing_credits": 1.273,
+    "num_dependents": 1.909,
+    "target": -0.874
+  },
+  "column_types": {
+    "checking_status": "str",
+    "duration": "int64",
+    "credit_history": "str",
+    "purpose": "str",
+    "credit_amount": "int64",
+    "savings_status": "str",
+    "employment": "str",
+    "installment_rate": "int64",
+    "personal_status": "str",
+    "other_parties": "str",
+    "residence_since": "int64",
+    "property_magnitude": "str",
+    "age": "int64",
+    "other_payment_plans": "str",
+    "housing": "str",
+    "existing_credits": "int64",
+    "job": "str",
+    "num_dependents": "int64",
+    "own_telephone": "str",
+    "foreign_worker": "str",
+    "target": "int64",
+    "age_group": "category",
+    "gender": "str"
+  }
+}

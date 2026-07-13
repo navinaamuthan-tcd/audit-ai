@@ -1,0 +1,45 @@
+{
+  "system_classification": {
+    "risk_level": "HIGH",
+    "article": "Annex III, Section 5(b)",
+    "rationale": "AI systems used to evaluate creditworthiness or credit scoring of natural persons are classified as high-risk under the EU AI Act."
+  },
+  "fundamental_rights": {
+    "affected_rights": [
+      "Non-discrimination (Article 21, EU Charter)",
+      "Access to financial services",
+      "Data protection (GDPR Article 22 - automated decision-making)"
+    ]
+  },
+  "transparency_obligations": [
+    "Users must be informed they are subject to an AI system (Article 52)",
+    "Meaningful information about the logic involved must be accessible",
+    "Right to obtain human intervention and contest the decision"
+  ],
+  "required_documentation": [
+    "Technical documentation describing the system (Article 11)",
+    "Record-keeping of decisions for traceability (Article 12)",
+    "Accuracy, robustness, and cybersecurity measures (Article 15)",
+    "Human oversight mechanisms (Article 14)",
+    "Bias monitoring and data governance (Article 10)"
+  ],
+  "compliance_assessment": [
+    {
+      "area": "Bias & Fairness (Article 10)",
+      "status": "NON-COMPLIANT",
+      "detail": "1 high-severity and 1 medium-severity bias findings detected."
+    },
+    {
+      "area": "Transparency (Article 52)",
+      "status": "PARTIAL",
+      "detail": "Model provides probability scores but lacks natural-language explanations for individual decisions."
+    },
+    {
+      "area": "Human Oversight (Article 14)",
+      "status": "RECOMMENDATION",
+      "detail": "Recommend human-in-the-loop review for decisions above the 75th percentile risk score."
+    }
+  ],
+  "overall_risk_level": "HIGH",
+  "recommendation": "REMEDIATION REQUIRED: The system has identified bias in protected attributes that violates EU AI Act Article 10 data governance requirements. Deploy bias mitigation (resampling, threshold adjustment, or adversarial debiasing) before production use. Re-audit after mitigation."
+}

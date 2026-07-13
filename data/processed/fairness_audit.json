@@ -1,0 +1,103 @@
+{
+  "protected_attributes": [
+    "gender",
+    "age_group"
+  ],
+  "attribute_results": {
+    "gender": {
+      "statistical_parity": {
+        "rates": {
+          "female": 0.6419354838709678,
+          "male": 0.7347826086956522
+        },
+        "spd": 0.0928,
+        "fair": true
+      },
+      "disparate_impact": {
+        "rates": {
+          "female": 0.6419354838709678,
+          "male": 0.7347826086956522
+        },
+        "di": 0.8736,
+        "fair": true
+      },
+      "equalized_odds": {
+        "tpr": {
+          "female": 0.9552,
+          "male": 0.9739
+        },
+        "fpr": {
+          "female": 0.0642,
+          "male": 0.1099
+        },
+        "eod": 0.0457,
+        "fair": true
+      },
+      "group_sizes": {
+        "male": 690,
+        "female": 310
+      }
+    },
+    "age_group": {
+      "statistical_parity": {
+        "rates": {
+          "18-25": 0.5631578947368421,
+          "26-35": 0.7085427135678392,
+          "36-45": 0.7654867256637168,
+          "46+": 0.7741935483870968
+        },
+        "spd": 0.211,
+        "fair": false
+      },
+      "disparate_impact": {
+        "rates": {
+          "18-25": 0.5631578947368421,
+          "26-35": 0.7085427135678392,
+          "36-45": 0.7654867256637168,
+          "46+": 0.7741935483870968
+        },
+        "di": 0.7274,
+        "fair": false
+      },
+      "equalized_odds": {
+        "tpr": {
+          "18-25": 0.9182,
+          "26-35": 0.9714,
+          "36-45": 0.9825,
+          "46+": 0.9856
+        },
+        "fpr": {
+          "18-25": 0.075,
+          "26-35": 0.0847,
+          "36-45": 0.0909,
+          "46+": 0.1489
+        },
+        "eod": 0.0739,
+        "fair": true
+      },
+      "group_sizes": {
+        "26-35": 398,
+        "36-45": 226,
+        "18-25": 190,
+        "46+": 186
+      }
+    }
+  },
+  "overall_fair": false,
+  "risk_findings": [
+    {
+      "attribute": "age_group",
+      "metric": "statistical_parity",
+      "value": 0.211,
+      "threshold": "0.1 (SPD/EOD)",
+      "severity": "MEDIUM"
+    },
+    {
+      "attribute": "age_group",
+      "metric": "disparate_impact",
+      "value": 0.7274,
+      "threshold": "0.8-1.25 (DI)",
+      "severity": "HIGH"
+    }
+  ]
+}

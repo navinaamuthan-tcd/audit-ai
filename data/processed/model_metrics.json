@@ -1,0 +1,31 @@
+{
+  "accuracy": 0.755,
+  "precision": 0.8138,
+  "recall": 0.8429,
+  "f1": 0.8281,
+  "auc_roc": 0.7696,
+  "cv_mean": 0.753,
+  "cv_std": 0.0211,
+  "confusion_matrix": [
+    [
+      33,
+      27
+    ],
+    [
+      22,
+      118
+    ]
+  ],
+  "top_features": {
+    "credit_amount": 0.1821,
+    "checking_status": 0.1387,
+    "duration": 0.1142,
+    "age": 0.1055,
+    "purpose": 0.0643,
+    "employment": 0.0481,
+    "savings_status": 0.0465,
+    "credit_history": 0.0454,
+    "residence_since": 0.0428,
+    "property_magnitude": 0.0405
+  }
+}
