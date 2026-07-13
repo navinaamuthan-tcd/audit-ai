@@ -1,7 +1,9 @@
-"""Generate a consulting-grade audit narrative using Claude API."""
+"""Generate a consulting-grade audit narrative using the Groq API."""
 
 import json
 import os
+import urllib.request
+from datetime import date
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -9,12 +11,14 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "llama-3.3-70b-versatile"
+
 
 def build_prompt(model_metrics: dict, fairness_audit: dict, risk_report: dict, data_quality: dict) -> str:
-    return f"""You are a senior AI compliance auditor at a Big Four consulting firm.
-Generate a professional audit report for a credit risk assessment AI system.
+    return f"""You are a Senior Manager in the AI & Algorithm Assurance practice of a Big Four consulting firm, writing a formal engagement deliverable for a financial services client. Write a complete, board-ready AI compliance audit report for the client's credit risk assessment AI system.
 
-## Quantitative Findings
+## Quantitative Findings (from the automated audit pipeline)
 
 ### Model Performance
 {json.dumps(model_metrics, indent=2)}
@@ -28,29 +32,72 @@ Generate a professional audit report for a credit risk assessment AI system.
 ### Data Quality
 {json.dumps(data_quality, indent=2)}
 
-## Report Requirements
+## Deliverable requirements
 
-Write a structured compliance audit report with these sections:
-1. **Executive Summary** (3-4 sentences: what was audited, key finding, recommendation)
-2. **System Overview** (what the model does, dataset, protected attributes analyzed)
-3. **Model Performance Assessment** (accuracy, precision, recall, AUC-ROC, cross-validation stability)
-4. **Fairness & Bias Findings** (for each protected attribute: SPD, DI, EOD values, whether they pass, what it means in plain language)
-5. **EU AI Act Compliance Status** (risk classification, which articles apply, compliance gaps found)
-6. **Data Quality Assessment** (completeness, distribution concerns, sample size adequacy)
-7. **Recommendations** (prioritized: what to fix first, what to monitor, what to document)
-8. **Conclusion** (overall audit verdict: compliant / conditionally compliant / non-compliant)
+Produce the report in Markdown with EXACTLY this structure and professional consulting tone throughout:
 
-Write in professional consulting language. Use specific numbers from the data. Flag any finding that would concern a regulator. Be direct about risks."""
+# AI Compliance Audit Report
+*Credit Risk Assessment System — Independent Algorithm Assurance Review*
+
+Then a metadata block (Engagement scope, Framework applied: EU AI Act (Regulation (EU) 2024/1689), Dataset, Audit date: {date.today().strftime("%d %B %Y")}).
+
+## 1. Executive Summary
+4-6 sentences. State what was audited, the headline finding (age-based disparate impact of 0.73, below the 0.80 four-fifths threshold), the EU AI Act classification, and the overall verdict: NOT READY FOR PRODUCTION DEPLOYMENT — remediation required. End with a one-line "Overall audit opinion" in bold.
+
+## 2. Engagement Scope & Methodology
+Describe the five-stage pipeline: data quality profiling, model training and validation, quantitative fairness testing (statistical parity difference, disparate impact ratio, equalized odds difference), EU AI Act risk classification, and reporting. Name the thresholds used (SPD/EOD < 0.10, DI within 0.80-1.25).
+
+## 3. System Overview
+The model (gradient boosting classifier), its purpose (binary credit risk classification), the dataset (German Credit, 1,000 applicants, 20 features), and the protected attributes examined (gender, age group).
+
+## 4. Model Performance Assessment
+A markdown table of all metrics with a "Benchmark" column and an "Assessment" column (e.g. Adequate / Strong / Monitor). Comment on cross-validation stability (CV mean vs test accuracy) and on the confusion matrix — note the 27 false positives (bad credit approved) and their business/regulatory significance for a lender.
+
+## 5. Fairness & Bias Findings
+This is the heart of the report. For EACH protected attribute, a subsection with a table of SPD, DI, EOD values vs thresholds vs pass/fail. For gender: all three pass, state so and note residual gap worth monitoring (approval rates 64.2% female vs 73.5% male). For age_group: SPD 0.211 FAIL and DI 0.727 FAIL — explain in plain language that applicants aged 18-25 are approved at 56.3% vs 77.4% for 46+, that DI 0.73 fails the four-fifths rule used by regulators, and that age is the model's 4th most important feature (10.6% importance), so the bias is learned directly, not incidental. Grade each finding (Finding F-1, F-2...) with severity.
+
+## 6. EU AI Act Compliance Status
+Classification (Annex III, Section 5(b), HIGH RISK), then a compliance table by article: Article 10 (data governance/bias) NON-COMPLIANT, Article 52 transparency PARTIAL, Article 14 human oversight RECOMMENDATION. Mention GDPR Article 22 interaction and fundamental rights (EU Charter Article 21).
+
+## 7. Data Quality Assessment
+100% completeness, no duplicates, but flag: right-skewed credit_amount (skew 1.95), age skew 1.02, class imbalance in the target (70/30), and group size imbalance (18-25 cohort only 190 of 1,000) affecting statistical power of fairness estimates.
+
+## 8. Recommendations
+A prioritized table: Priority (P1/P2/P3), Recommendation, EU AI Act reference, Suggested timeline. P1 items: bias mitigation for age (reweighing, threshold adjustment per group, or adversarial debiasing) and re-audit; P2: human-in-the-loop review, decision explanations (e.g. SHAP-based reason codes); P3: quarterly monitoring, technical documentation per Article 11, record-keeping per Article 12.
+
+## 9. Conclusion & Audit Opinion
+Verdict: CONDITIONALLY NON-COMPLIANT. The system may not be deployed in its current state in the EU. State what must be true for a follow-up audit to pass.
+
+---
+End with an italic disclaimer that this is an automated assurance artifact generated by AuditAI and should be reviewed by qualified legal counsel before reliance.
+
+Use the actual numbers everywhere. Be direct, specific, and regulator-minded. No filler. Do not invent numbers that are not in the data provided."""
+
+
+def _call_groq(prompt: str, api_key: str) -> str:
+    payload = json.dumps({
+        "model": GROQ_MODEL,
+        "max_tokens": 8000,
+        "temperature": 0.3,
+        "messages": [{"role": "user", "content": prompt}],
+    }).encode()
+    req = urllib.request.Request(
+        GROQ_URL,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "AuditAI/1.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        body = json.loads(resp.read())
+    return body["choices"][0]["message"]["content"]
 
 
 def generate_report() -> str:
-    """Generate the narrative report via Claude API."""
-    api_key = os.getenv("ANTHROPIC_API_KEY")
-    if not api_key or "your-key-here" in api_key:
-        return _generate_fallback_report()
-
-    import anthropic
-    client = anthropic.Anthropic(api_key=api_key)
+    """Generate the narrative report via Groq, falling back to a template."""
+    api_key = os.getenv("GROQ_API_KEY")
 
     processed = DATA_DIR / "processed"
     with open(processed / "model_metrics.json") as f:
@@ -62,22 +109,23 @@ def generate_report() -> str:
     with open(processed / "data_quality.json") as f:
         data_quality = json.load(f)
 
+    if not api_key or "your-key-here" in api_key:
+        return _generate_fallback_report()
+
     prompt = build_prompt(model_metrics, fairness_audit, risk_report, data_quality)
 
-    message = client.messages.create(
-        model="claude-sonnet-4-20250514",
-        max_tokens=4096,
-        messages=[{"role": "user", "content": prompt}],
-    )
-
-    report_text = message.content[0].text
+    try:
+        report_text = _call_groq(prompt, api_key)
+    except Exception as e:
+        print(f"Groq API call failed ({e}); using fallback template.")
+        return _generate_fallback_report()
 
     with open(processed / "audit_report.md", "w") as f:
         f.write(report_text)
 
     report_data = {
         "report_text": report_text,
-        "model_used": "claude-sonnet-4-20250514",
+        "model_used": GROQ_MODEL,
         "generated_from": {
             "model_metrics": model_metrics,
             "fairness_audit": fairness_audit,
@@ -88,7 +136,7 @@ def generate_report() -> str:
     with open(processed / "full_report.json", "w") as f:
         json.dump(report_data, f, indent=2)
 
-    print(f"Report generated: {len(report_text)} chars")
+    print(f"Report generated via {GROQ_MODEL}: {len(report_text)} chars")
     return report_text
 
 
@@ -153,7 +201,7 @@ Overall assessment: **{'FAIR' if fa['overall_fair'] else 'BIAS DETECTED'}**
 {r['recommendation']}
 
 ---
-*Generated by AuditAI. For a full narrative report, configure ANTHROPIC_API_KEY.*
+*Generated by AuditAI. For a full narrative report, configure GROQ_API_KEY.*
 """
 
     with open(processed / "audit_report.md", "w") as f:

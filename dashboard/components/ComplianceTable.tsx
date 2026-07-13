@@ -1,11 +1,11 @@
 type Gap = { area: string; status: string; detail: string };
 
-const statusColors: Record<string, string> = {
-  "NON-COMPLIANT": "bg-red-100 text-red-800",
-  PARTIAL: "bg-yellow-100 text-yellow-800",
-  COMPLIANT: "bg-green-100 text-green-800",
-  RECOMMENDATION: "bg-blue-100 text-blue-800",
-  WARNING: "bg-orange-100 text-orange-800",
+const statusStyles: Record<string, string> = {
+  "NON-COMPLIANT": "bg-red-100 text-red-800 border-red-200",
+  PARTIAL: "bg-amber-100 text-amber-800 border-amber-200",
+  COMPLIANT: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  RECOMMENDATION: "bg-blue-100 text-blue-800 border-blue-200",
+  WARNING: "bg-orange-100 text-orange-800 border-orange-200",
 };
 
 export default function ComplianceTable({
@@ -13,50 +13,97 @@ export default function ComplianceTable({
 }: {
   classification: Record<string, unknown>;
 }) {
-  const gaps = (classification as { compliance_assessment: Gap[] })
-    .compliance_assessment;
   const rc = classification as {
+    compliance_assessment: Gap[];
     system_classification: { article: string; rationale: string };
-    recommendation: string;
+    fundamental_rights: { affected_rights: string[] };
+    transparency_obligations: string[];
+    required_documentation: string[];
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-      <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <p className="text-sm text-gray-600">
-          <span className="font-semibold">{rc.system_classification.article}</span>{" "}
-          &mdash; {rc.system_classification.rationale}
-        </p>
-      </div>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-gray-200">
-            <th className="text-left px-4 py-2 font-medium text-gray-500">Area</th>
-            <th className="text-left px-4 py-2 font-medium text-gray-500">Status</th>
-            <th className="text-left px-4 py-2 font-medium text-gray-500">Detail</th>
-          </tr>
-        </thead>
-        <tbody>
-          {gaps.map((g, i) => (
-            <tr key={i} className="border-b border-gray-100">
-              <td className="px-4 py-3 font-medium text-gray-900">{g.area}</td>
-              <td className="px-4 py-3">
-                <span
-                  className={`inline-block px-2 py-0.5 rounded text-xs font-semibold ${
-                    statusColors[g.status] || "bg-gray-100 text-gray-800"
-                  }`}
-                >
-                  {g.status}
-                </span>
-              </td>
-              <td className="px-4 py-3 text-gray-600">{g.detail}</td>
+    <div className="space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div className="px-5 py-4 bg-slate-900">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Legal classification
+          </p>
+          <p className="mt-1 text-sm text-slate-200">
+            <span className="font-bold text-white">
+              {rc.system_classification.article}
+            </span>{" "}
+            &mdash; {rc.system_classification.rationale}
+          </p>
+        </div>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-slate-200 bg-slate-50">
+              <th className="text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Requirement area
+              </th>
+              <th className="text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Status
+              </th>
+              <th className="text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Finding
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="px-4 py-3 bg-red-50 border-t border-red-200">
-        <p className="text-sm font-medium text-red-800">{rc.recommendation}</p>
+          </thead>
+          <tbody>
+            {rc.compliance_assessment.map((g, i) => (
+              <tr key={i} className="border-b border-slate-100 last:border-0">
+                <td className="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">
+                  {g.area}
+                </td>
+                <td className="px-5 py-3.5">
+                  <span
+                    className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-bold ${
+                      statusStyles[g.status] ||
+                      "bg-slate-100 text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    {g.status}
+                  </span>
+                </td>
+                <td className="px-5 py-3.5 text-slate-600">{g.detail}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <ListCard
+          title="Fundamental rights affected"
+          items={rc.fundamental_rights.affected_rights}
+        />
+        <ListCard
+          title="Transparency obligations"
+          items={rc.transparency_obligations}
+        />
+        <ListCard
+          title="Required documentation"
+          items={rc.required_documentation}
+        />
+      </div>
+    </div>
+  );
+}
+
+function ListCard({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        {title}
+      </h3>
+      <ul className="mt-3 space-y-2.5">
+        {items.map((item, i) => (
+          <li key={i} className="flex gap-2 text-xs leading-relaxed text-slate-600">
+            <span className="mt-0.5 text-blue-600">&#9656;</span>
+            {item}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

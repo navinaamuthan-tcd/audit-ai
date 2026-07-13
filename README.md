@@ -1,6 +1,6 @@
 # AuditAI — Responsible AI Compliance Analyzer
 
-A data science project demonstrating AI model auditing for bias, fairness, and EU AI Act compliance. Built with Python, scikit-learn, and Claude API, with an interactive Next.js dashboard for consulting-grade presentation.
+A data science project demonstrating AI model auditing for bias, fairness, and EU AI Act compliance. Built with Python, scikit-learn, and the Groq LLM API, with an interactive Next.js dashboard for consulting-grade presentation.
 
 ## Problem
 
@@ -15,7 +15,7 @@ Raw Data → Preprocessing → Model Training → Fairness Audit Engine
                                         Data Quality Scores
                                         Risk Classification (EU AI Act)
                                                     ↓
-                                        Claude API → Narrative Report
+                                        Groq LLM API → Narrative Report
                                                     ↓
                                         Next.js Dashboard (interactive)
 ```
@@ -25,7 +25,7 @@ Raw Data → Preprocessing → Model Training → Fairness Audit Engine
 - **Bias & Fairness Analysis**: Statistical Parity Difference, Disparate Impact, Equalized Odds Difference across protected attributes (age, gender, nationality)
 - **EU AI Act Risk Classification**: Automated risk-level assignment based on use case and impact assessment
 - **Data Quality Scoring**: Completeness, consistency, and distribution analysis
-- **LLM-Powered Audit Reports**: Claude API generates consulting-grade compliance narratives from quantitative findings
+- **LLM-Powered Audit Reports**: Groq-hosted Llama 3.3 70B generates consulting-grade compliance narratives from quantitative findings
 - **Interactive Dashboard**: Next.js frontend with real-time metric visualization and drill-down
 
 ## Dataset
@@ -35,7 +35,7 @@ Raw Data → Preprocessing → Model Training → Fairness Audit Engine
 ## Tech Stack
 
 **Data Science**: Python, Pandas, NumPy, scikit-learn, scipy, matplotlib, seaborn
-**LLM Integration**: Anthropic Claude API (claude-sonnet-4-20250514)
+**LLM Integration**: Groq API (llama-3.3-70b-versatile)
 **Dashboard**: Next.js 14, TypeScript, Tailwind CSS, Recharts
 **Infrastructure**: Git, pip, Node.js
 
@@ -45,7 +45,7 @@ Raw Data → Preprocessing → Model Training → Fairness Audit Engine
 ```bash
 pip install -r requirements.txt
 python src/pipeline.py          # runs full audit pipeline
-python src/generate_report.py   # generates LLM narrative (needs ANTHROPIC_API_KEY in .env)
+python src/generate_report.py   # generates LLM narrative (needs GROQ_API_KEY in .env)
 ```
 
 ### Dashboard
@@ -58,7 +58,7 @@ npm run dev
 ### Environment
 ```bash
 cp .env.example .env
-# Add your Anthropic API key
+# Add your Groq API key
 ```
 
 ## Project Structure
@@ -75,7 +75,7 @@ audit-ai/
 │   ├── model.py             # credit risk model training
 │   ├── fairness.py          # bias and fairness metrics
 │   ├── risk_classifier.py   # EU AI Act risk classification
-│   └── generate_report.py   # Claude API report generation
+│   └── generate_report.py   # Groq LLM report generation
 ├── notebooks/
 │   └── analysis.ipynb       # exploratory analysis and findings
 ├── dashboard/               # Next.js interactive frontend

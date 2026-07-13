@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -12,15 +12,124 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Consulting-report typography for the rendered markdown deliverable */
+.report-body {
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.report-body h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  border-bottom: 3px solid #0f172a;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.report-body h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2.25rem;
+  margin-bottom: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.report-body h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.report-body p {
+  margin-bottom: 0.9rem;
+}
+
+.report-body em {
+  color: #64748b;
+}
+
+.report-body strong {
+  color: #0f172a;
+}
+
+.report-body ul,
+.report-body ol {
+  margin: 0.75rem 0 1rem 1.4rem;
+}
+
+.report-body ul {
+  list-style: disc;
+}
+
+.report-body ol {
+  list-style: decimal;
+}
+
+.report-body li {
+  margin-bottom: 0.35rem;
+}
+
+.report-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.8rem;
+}
+
+.report-body th {
+  background: #0f172a;
+  color: #f1f5f9;
+  text-align: left;
+  font-weight: 600;
+  padding: 0.55rem 0.8rem;
+}
+
+.report-body td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.report-body tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.report-body hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 2rem 0;
+}
+
+.report-body blockquote {
+  border-left: 3px solid #1d4ed8;
+  padding-left: 1rem;
+  color: #475569;
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+.report-body code {
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.78rem;
 }
